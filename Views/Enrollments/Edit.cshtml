@@ -1,0 +1,56 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model RepoDemo.Models.Enrollment
+
+@{
+    var students = ViewBag.Students as IEnumerable<RepoDemo.Models.Student>;
+    var courses = ViewBag.Courses as IEnumerable<RepoDemo.Models.Course>;
+}
+
+<h1>Edit Enrollment</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Enrollid" />
+
+    <div class="mb-3">
+        <label class="form-label">Student</label>
+        <select asp-for="StudentId" class="form-select">
+            <option value="">-- Select Student --</option>
+            @if(students != null)
+            {
+                @foreach (var s in students)
+                {
+                    <option value="@s.Id" selected="@(s.Id == Model.StudentId)">@s.Name</option>
+                }
+            }
+            else
+            {
+                <h3>The students viewbag is null</h3>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Course</label>
+        <select asp-for="CourseId" class="form-select">
+            <option value="">-- Select Course --</option>
+            @if(courses != null)
+            {
+                @foreach (var c in courses)
+                {
+                    <option value="@c.Id" selected="@(c.Id == Model.CourseId)">@c.Title</option>
+                }
+            }
+            else
+            {
+                <h3>The course viewBag is null</h3>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

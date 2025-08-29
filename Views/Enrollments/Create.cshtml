@@ -1,0 +1,21 @@
+﻿@model RepoDemo.Models.Enrollment
+
+<form asp-action="Create" method="post">
+    <select asp-for="StudentId">
+        @foreach (var s in ViewBag.Students as IEnumerable<RepoDemo.Models.Student>)
+        {
+            <option value="@s.Id">@s.Name</option>
+        }
+    </select>
+
+    <select asp-for="CourseId">
+        @foreach (var c in ViewBag.Courses as IEnumerable<RepoDemo.Models.Course>)
+        {
+            <option value="@c.Id">@c.Title</option>
+        }
+    </select>
+
+    <button type="submit">Create</button>
+</form>
+
+

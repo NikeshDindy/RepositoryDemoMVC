@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">School Management Dashboard</h1>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <a class="text-decoration-none" asp-controller="Students" asp-action="Index">
+            <div class="card text-white bg-primary h-100">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Students</h4>
+                    <p class="card-text">View and manage all students</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a class="text-decoration-none" asp-controller="Teachers" asp-action="Index">
+            <div class="card text-white bg-success h-100">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Teachers</h4>
+                    <p class="card-text">View and manage all teachers</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a class="text-decoration-none" asp-controller="Courses" asp-action="Index">
+            <div class="card text-white bg-warning h-100">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Courses</h4>
+                    <p class="card-text">View and manage all courses</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-3">
+        <a class="text-decoration-none" asp-controller="Enrollments" asp-action="Index">
+            <div class="card text-white bg-danger h-100">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Enrollments</h4>
+                    <p class="card-text">View and manage enrollments</p>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
